@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Accès réservé à Roxana 💜</title>
+<meta name="claude:search" content="Petit site violet et mignon, plein de surprises, pour dire à quelqu’un qu’elle manque. On passe par une fausse vérification d’identité, un bouton Oui qui s’enfuit, un quiz d’identité, puis le message final avec des cœurs. Ambiance carte d’amour interactive.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#f3e8ff;--bg2:#d8b4fe;--card:#fff;--ink:#3b0764;--soft:#7e22ce;--pop:#a855f7;--deep:#6b21a8;--box:sizing}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#2e1065;--bg2:#581c87;--card:#3b1a6e;--ink:#faf5ff;--soft:#e9d5ff;--pop:#c084fc;--deep:#d8b4fe}}
+:root[data-theme="dark"]{--bg1:#2e1065;--bg2:#581c87;--card:#3b1a6e;--ink:#faf5ff;--soft:#e9d5ff;--pop:#c084fc;--deep:#d8b4fe}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{font-family:"Baloo 2","Trebuchet MS",sans-serif;color:var(--ink);background:linear-gradient(160deg,var(--bg1),var(--bg2));display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.card{background:var(--card);border-radius:28px;padding:28px 24px;width:min(92vw,440px);text-align:center;box-shadow:0 14px 0 var(--pop),0 30px 50px rgba(107,33,168,.35);position:relative;z-index:2}
+.hide{display:none!important}
+h1{font-size:1.7rem;line-height:1.15;margin:.4rem 0 .6rem;font-weight:800}
+p{margin:.4rem 0 1rem;font-size:1.05rem;line-height:1.4}
+.hand{font-family:"Caveat","Brush Script MT",cursive;font-size:1.6rem;color:var(--soft)}
+.blob{width:96px;height:88px;margin:0 auto;background:var(--pop);border-radius:50% 50% 46% 46%;position:relative;animation:bob 2s ease-in-out infinite}
+.blob:before,.blob:after{content:"";position:absolute;top:34px;width:12px;height:16px;background:#fff;border-radius:50%;box-shadow:inset 0 -6px 0 #3b0764}
+.blob:before{left:26px}.blob:after{right:26px}
+.blob i{position:absolute;left:50%;bottom:20px;width:24px;height:12px;margin-left:-12px;border-bottom:4px solid #fff;border-radius:0 0 24px 24px}
+.blob b{position:absolute;top:-10px;left:50%;margin-left:-14px;width:28px;height:28px;background:#f0abfc;border-radius:50% 50% 8px 50%;transform:rotate(-45deg)}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-3deg)}}
+button{font:inherit;font-weight:800;font-size:1.1rem;border:0;border-radius:999px;padding:12px 24px;margin:6px;cursor:pointer;color:#fff;background:var(--deep);box-shadow:0 5px 0 rgba(0,0,0,.25);transition:transform .1s}
+button:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.25)}
+button:focus-visible,input:focus-visible{outline:3px solid #f0abfc;outline-offset:3px}
+button.ghost{background:#e9d5ff;color:#4c1d95}
+#no{transition:left .25s,top .25s}
+.bar{height:22px;background:#e9d5ff;border-radius:99px;overflow:hidden;margin:14px 0}
+.bar div{height:100%;width:0;background:linear-gradient(90deg,#c084fc,#e879f9);transition:width .3s}
+input[type=range]{width:100%;accent-color:#a855f7;margin:10px 0}
+.big{font-size:2.6rem;font-weight:800;color:var(--deep);min-height:3.2rem}
+.msg{font-size:1.15rem;background:#faf5ff;color:#3b0764;border:3px dashed var(--pop);border-radius:20px;padding:16px;margin:12px 0;text-align:left}
+.fl{position:fixed;bottom:-40px;z-index:1;pointer-events:none;animation:up linear forwards}
+@keyframes up{to{transform:translateY(-115vh) rotate(25deg);opacity:.2}}
+@media (prefers-reduced-motion:reduce){.blob,.fl{animation:none}}
+</style>
+</head>
+<body>
+
+<main class="card" id="s1">
+  <div class="blob"><b></b><i></i></div>
+  <h1>Accès réservé à Roxana 💜</h1>
+  <p>Ce site a été fabriqué pour une seule personne au monde. Vérification d’identité obligatoire :</p>
+  <p class="hand">Es-tu bien Schtroumpfette ?</p>
+  <button id="yes1">Oui, c’est moi</button>
+  <button id="no" class="ghost">Non</button>
+  <p id="hint1" style="font-size:.9rem;opacity:.8;min-height:1.3em"></p>
+</main>
+
+<main class="card hide" id="s2">
+  <div class="blob"><b></b><i></i></div>
+  <h1>Analyse en cours…</h1>
+  <div class="bar"><div id="fill"></div></div>
+  <p id="scan">Démarrage…</p>
+</main>
+
+<main class="card hide" id="s3">
+  <h1>Test officiel 📋</h1>
+  <p class="hand">Seule la vraie Schtroumpfette connaît les réponses 🕵️</p>
+  <p id="qq" style="font-weight:800;min-height:3em"></p>
+  <div id="qa"></div>
+  <p id="qr" style="min-height:3em;color:var(--soft)"></p>
+</main>
+
+<main class="card hide" id="s4">
+  <div class="blob"><b></b><i></i></div>
+  <h1>Résultat : grosse tête confirmée 🏆</h1>
+  <div class="msg">
+    Ta grosse tête me manque 💜<br>
+    Tu m’énerves.
+  </div>
+  <p class="hand">Et toi, ma tête te manque un peu ?</p>
+  <button id="yes4">Ouais, un peu 🙄</button>
+  <button id="yes4b" class="ghost">Ta tête me manque aussi 💜</button>
+  <p id="end" style="min-height:1.5em"></p>
+</main>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function show(a,b){$(a).classList.add('hide');$(b).classList.remove('hide')}
+function hearts(n){
+  var e=['💜','💖','✨','🦋','💕'];
+  for(var i=0;i<n;i++){
+    var d=document.createElement('div');d.className='fl';
+    d.textContent=e[Math.floor(Math.random()*e.length)];
+    d.style.left=Math.random()*96+'vw';
+    d.style.fontSize=(18+Math.random()*26)+'px';
+    d.style.animationDuration=(5+Math.random()*5)+'s';
+    d.style.animationDelay=(Math.random()*1.5)+'s';
+    document.body.appendChild(d);
+    setTimeout(function(x){return function(){x.remove()}}(d),12000);
+  }
+}
+hearts(8);
+
+/* Écran 1 : « Non » ne bouge pas, « Oui » s’enfuit quelques fois */
+var yes=$('yes1'),dodges=0,lines=['Trop lente 😏','Raté !','Presque…'];
+function flee(ev){
+  if(ev&&ev.preventDefault)ev.preventDefault();
+  dodges++;
+  if(dodges>3){
+    yes.style.position='';yes.textContent='OK, c’est bon 😅';
+    yes.removeEventListener('pointerenter',flee);yes.removeEventListener('touchstart',flee);yes.removeEventListener('click',flee);
+    yes.onclick=go2;
+    $('hint1').textContent='Le bouton a abandonné. Clique maintenant.';return}
+  yes.style.position='fixed';
+  yes.style.left=Math.max(8,Math.random()*(innerWidth-170))+'px';
+  yes.style.top=Math.max(8,Math.random()*(innerHeight-70))+'px';
+  $('hint1').textContent=lines[dodges-1];
+}
+yes.addEventListener('pointerenter',flee);
+yes.addEventListener('touchstart',flee,{passive:false});
+yes.addEventListener('click',flee);
+
+/* Écran 2 : fausse analyse */
+function go2(){
+  show('s1','s2');
+  var steps=['Vérification du sourire… ✔','Mesure du charme… dépassement de capacité','Recherche de quelqu’un d’aussi drôle… aucun résultat','Calcul du manque… ça chauffe 🔥','Identité confirmée : Schtroumpfette, 100 % unique'];
+  var i=0;
+  var t=setInterval(function(){
+    $('scan').textContent=steps[i];
+    $('fill').style.width=((i+1)/steps.length*100)+'%';
+    i++;
+    if(i>=steps.length){clearInterval(t);setTimeout(function(){show('s2','s3')},1100)}
+  },900);
+}
+
+/* Écran 3 : quiz, seule la vraie Schtroumpfette connaît les réponses */
+var qs=[
+ {q:'Que fais-tu quand je te complimente ?',a:['Je souris','Je fais genre'],ok:1,good:'Bien vu. La vraie fait toujours genre.',bad:'Tu souris ? Ça ne te ressemble pas…'},
+ {q:'Je te propose de t’acheter un truc.',a:['Je refuse','J’accepte et je souris'],ok:0,good:'Exact, tu refuses toujours. Têtue.',bad:'Suspect. La vraie refuserait direct.'},
+ {q:'Quel surnom je t’ai donné ?',a:['Protégée','Schtroumpfette'],ok:1,good:'Bravo, c’est le surnom officiel.',bad:'Ce n’est pas le bon surnom…'}
+];
+var last={q:'Dernière question : ton chocolat préféré ?',a:['Noir','Blanc'],ok:0};
+var qi=0,wrong=0,box;
+function btn(t,cls,fn){var b=document.createElement('button');b.className=cls||'';b.textContent=t;b.onclick=fn;box.appendChild(b);return b}
+function ask(){
+  var q=qs[qi];box=$('qa');
+  $('qq').textContent=q.q;$('qr').textContent='';box.innerHTML='';
+  q.a.forEach(function(t,j){btn(t,j?'':'ghost',function(){
+    box.innerHTML='';
+    if(j===q.ok){$('qr').textContent=q.good}else{wrong++;$('qr').textContent=q.bad}
+    qi++;
+    setTimeout(function(){if(qi<qs.length)ask();else if(wrong>2)suspect();else lastQ()},1900);
+  })});
+}
+function nextLast(){box.innerHTML='';setTimeout(lastQ,1900)}
+function suspect(){
+  box.innerHTML='';
+  $('qq').textContent='Alerte 🚨 Trop d’erreurs. Est-ce vraiment toi ?';$('qr').textContent='';
+  btn('Oui, c’est vraiment moi','ghost',function(){$('qr').textContent='Hmm… on va dire que je te crois.';nextLast()});
+  btn('Non, je suis un intrus','',function(){$('qr').textContent='Honnête. Tu as quand même droit à la dernière question.';nextLast()});
+}
+function lastQ(){
+  box.innerHTML='';
+  $('qq').textContent=last.q;$('qr').textContent='';
+  last.a.forEach(function(t,j){var b=btn(t,j?'':'ghost',function(){
+    if(j===last.ok){
+      box.innerHTML='';$('qr').textContent='Le noir, évidemment. Identité confirmée 💜';
+      setTimeout(function(){show('s3','s4');hearts(40)},1700);
+    }else{
+      b.disabled=true;b.style.opacity=.4;
+      $('qr').textContent='Le blanc ? La vraie Schtroumpfette sait que c’est le noir. Réessaie.';
+    }
+  })});
+}
+ask();
+
+/* Écran 4 : réponse */
+function ok(txt){$('end').textContent=txt;hearts(50)}
+$('yes4').onclick=function(){ok('Je le savais. Tu peux faire genre que non, c’est trop tard 😌💜')};
+$('yes4b').onclick=function(){ok('Alerte : une grosse tête vient de fondre 🫠💜 Réponds-moi vite !')};
+})();
+</script>
+</body>
+</html>
